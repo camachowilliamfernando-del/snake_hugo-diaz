@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 Serpiente Mágica · 50 Skins ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="menu-principal" class="menu menu-principal">
+        <div class="menu-contenido">
+            <h1 class="titulo-brillante">🐍 SERPIENTE MÁGICA ✨</h1>
+            <div class="menu-buttons">
+                <button class="btn-jugar" onclick="mostrarModosJuego()">
+                    <span class="btn-icono">▶</span> ¡JUGAR!
+                </button>
+                <button class="btn-tienda" onclick="mostrarTienda()">
+                    <span class="btn-icono">🛒</span> TIENDA (50 SKINS)
+                </button>
+                <button class="btn-opciones" onclick="mostrarOpciones()">
+                    <span class="btn-icono">⚙</span> OPCIONES
+                </button>
+                <button class="btn-ranking" onclick="mostrarRanking()">
+                    <span class="btn-icono">🏆</span> RANKING
+                </button>
+            </div>
+            <div class="decoracion-serpientes">
+                <span>🐍</span><span>🐍</span><span>🐍</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="modos-juego" class="menu" style="display:none;">
+        <div class="menu-contenido">
+            <h2>🎮 ELIGE TU AVENTURA</h2>
+            <div class="modos-container">
+                <div class="modo-card modo-clasico" onclick="seleccionarModo('clasico')">
+                    <div class="modo-icono">🌿</div>
+                    <h3>CLÁSICO</h3>
+                    <p>Sin paredes, crece sin límite</p>
+                    <div class="modo-dificultad">⭐</div>
+                </div>
+                <div class="modo-card modo-paredes" onclick="seleccionarModo('paredes')">
+                    <div class="modo-icono">🧱</div>
+                    <h3>PAREDES</h3>
+                    <p>¡Cuidado con chocar!</p>
+                    <div class="modo-dificultad">⭐⭐</div>
+                </div>
+                <div class="modo-card modo-laberinto" onclick="seleccionarModo('laberinto')">
+                    <div class="modo-icono">🌀</div>
+                    <h3>LABERINTO</h3>
+                    <p>Obstáculos misteriosos</p>
+                    <div class="modo-dificultad">⭐⭐⭐</div>
+                </div>
+                <div class="modo-card modo-tiempo" onclick="seleccionarModo('tiempo')">
+                    <div class="modo-icono">⏰</div>
+                    <h3>CONTRARRELOJ</h3>
+                    <p>¡Corre contra el tiempo!</p>
+                    <div class="modo-dificultad">⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <button class="back-btn">← VOLVER</button>
+        </div>
+    </div>
+
+    <div id="dificultad-menu" class="menu" style="display:none;">
+        <div class="menu-contenido">
+            <h2>⚡ NIVEL DE DESAFÍO</h2>
+            <div class="dificultad-container">
+                <button class="dificultad-btn facil" onclick="iniciarJuego('facil')">
+                    <span class="dificultad-icono">🌱</span>
+                    FÁCIL
+                    <span class="velocidad">🐢</span>
+                </button>
+                <button class="dificultad-btn normal" onclick="iniciarJuego('normal')">
+                    <span class="dificultad-icono">⚡</span>
+                    NORMAL
+                    <span class="velocidad">🐕</span>
+                </button>
+                <button class="dificultad-btn dificil" onclick="iniciarJuego('dificil')">
+                    <span class="dificultad-icono">🔥</span>
+                    DIFÍCIL
+                    <span class="velocidad">🐆</span>
+                </button>
+                <button class="dificultad-btn experto" onclick="iniciarJuego('experto')">
+                    <span class="dificultad-icono">💀</span>
+                    EXPERTO
+                    <span class="velocidad">🐅</span>
+                </button>
+                <button class="dificultad-btn imposible" onclick="iniciarJuego('imposible')">
+                    <span class="dificultad-icono">👾</span>
+                    IMPOSIBLE
+                    <span class="velocidad">⚡⚡⚡</span>
+                </button>
+            </div>
+            <button class="back-btn">← VOLVER</button>
+        </div>
+    </div>
+
+    <div id="tienda-menu" class="menu menu-tienda" style="display:none;">
+        <div class="menu-contenido">
+            <h2>🛒✨ TIENDA MÁGICA</h2>
+            <div class="tienda-header">
+                <div class="monedas-display">
+                    <span class="moneda-icono">💰</span>
+                    <span id="monedas">1000</span>
+                </div>
+                <div class="skin-seleccionada">
+                    <span class="skin-icono">✨</span>
+                    SKIN: <span id="skin-actual">CLÁSICA</span>
+                </div>
+            </div>
+            <div class="skins-grid" id="skins-grid"></div>
+            <button class="back-btn">← SEGUIR JUGANDO</button>
+        </div>
+    </div>
+
+    <div id="juego-container" style="display:none;">
+        <div class="game-header">
+            <div class="puntuacion-card">
+                <span class="header-icono">🎯</span>
+                <span id="puntuacion">0</span>
+            </div>
+            <div class="modo-card-header">
+                <span class="header-icono">🎮</span>
+                <span id="modo-actual">CLÁSICO</span>
+            </div>
+            <div class="dificultad-card-header">
+                <span class="header-icono">⚡</span>
+                <span id="dificultad-actual">NORMAL</span>
+            </div>
+            <div class="skin-card-header">
+                <span class="header-icono">🎨</span>
+                <span id="skin-nombre">CLÁSICA</span>
+            </div>
+            <div class="longitud-card">
+                <span class="header-icono">🐍</span>
+                <span id="longitud">3</span>
+            </div>
+        </div>
+        
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="pausa-indicator" class="pausa-indicator" style="display:none;">
+                ⏸ PAUSA
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button class="control-btn pausa" onclick="togglePausa()">
+                <span>⏸</span> PAUSA
+            </button>
+            <button class="control-btn reiniciar" onclick="reiniciarJuego()">
+                <span>🔄</span> REINICIAR
+            </button>
+            <button class="control-btn menu" onclick="salirAlMenu()">
+                <span>🏠</span> MENÚ
+            </button>
+        </div>
+    </div>
+
+    <div id="game-over" class="menu menu-gameover" style="display:none;">
+        <div class="menu-contenido">
+            <h2 class="gameover-titulo">🎮 ¡GAME OVER! 🎮</h2>
+            <div class="resultado-container">
+                <div class="resultado-card puntuacion-final-card">
+                    <span class="resultado-icono">🏆</span>
+                    <div class="resultado-texto">
+                        <span>PUNTUACIÓN</span>
+                        <span id="puntuacion-final" class="resultado-numero">0</span>
+                    </div>
+                </div>
+                <div class="resultado-card monedas-final-card">
+                    <span class="resultado-icono">💰</span>
+                    <div class="resultado-texto">
+                        <span>MONEDAS +</span>
+                        <span id="monedas-ganadas" class="resultado-numero">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn-reintentar" onclick="reintentar()">
+                    <span>🔄</span> REINTENTAR
+                </button>
+                <button class="btn-menu" onclick="salirAlMenu()">
+                    <span>🏠</span> MENÚ PRINCIPAL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/menu.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
